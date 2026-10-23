@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "scope": "Actual API restart retains PostgreSQL board, revision and evidence",
+  "revision": 1,
+  "credential_recorded": false
+}

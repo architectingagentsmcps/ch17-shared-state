@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "chapter": 17,
+  "checks": [
+    "actual concurrent HTTP contributions commit exactly once at PostgreSQL revision zero",
+    "explicit reload/retry preserves both role-owned source-verified contributions",
+    "actual board capabilities reject missing/cross-board access; invalid roles/stale writes reject"
+  ],
+  "artifacts": {
+    "concurrent_statuses": [
+      200,
+      409
+    ],
+    "retained_board": {
+      "id": "d71874f5-07b6-4d40-a646-526ca3b4b721",
+      "revision": 2,
+      "misconception": "Putting ports in different VLANs encrypts their traffic.",
+      "contributions": {
+        "explanation": {
+          "operation": {
+            "name": "read_lesson",
+            "arguments": {
+              "document_id": "network-access-vlans"
+            }
+          },
+          "evidence": {
+            "document_id": "network-access-vlans",
+            "title": "VLANs and broadcast domains",
+            "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+            "review_status": "author-draft",
+            "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+          }
+        },
+        "practice": {
+          "operation": {
+            "name": "list_practice",
+            "arguments": {
+              "document_id": "network-access-vlans"
+            }
+          },
+          "evidence": {
+            "document_id": "network-access-vlans",
+            "title": "VLANs and broadcast domains",
+            "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+            "review_status": "author-draft",
+            "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+          }
+        }
+      },
+      "corpus_sha256": "2bb16829b987dfd9f5f571b76f8106ae481c703ee6221ce69d867e18cc58e21a",
+      "qualification": "One retained VLAN misconception; local board capability, not learner identity."
+    }
+  },
+  "recorded_at": "2026-10-22T14:49:03.172501+00:00"
+}

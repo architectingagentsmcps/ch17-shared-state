@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "chapter": 17,
+  "checks": [
+    "chapter-specific overview",
+    "both real specialists contribute role-owned original evidence",
+    "visible stale-write conflict and explicit reload recovery",
+    "390px layout without document horizontal overflow",
+    "shared native-MCP baseline preserved",
+    "OpenAPI inventory matches actual endpoints and self-hosted Swagger works",
+    "specific concept flashcards and source explanations",
+    "seven distinct original questions graded"
+  ],
+  "page_errors": []
+}

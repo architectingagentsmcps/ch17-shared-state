@@ -1,0 +1,104 @@
+{
+  "number": 17,
+  "slug": "shared-state",
+  "title": "Collaborate Without Lost Updates",
+  "goal": "Build a durable versioned VLAN misconception board with scoped evidence contributions.",
+  "port": 8296,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What guards a board write against lost updates?",
+      "options": [
+        "An atomic expected-revision comparison",
+        "The browser clock",
+        "A confident answer",
+        "A CSS animation"
+      ],
+      "correct": 0,
+      "explanation": "An atomic expected-revision comparison."
+    },
+    {
+      "id": "q2",
+      "question": "What happens when two writers use one revision?",
+      "options": [
+        "Both silently overwrite",
+        "One commits and the other conflicts",
+        "Both always pass",
+        "The revision resets"
+      ],
+      "correct": 1,
+      "explanation": "One commits and the other conflicts."
+    },
+    {
+      "id": "q3",
+      "question": "What does each contribution retain?",
+      "options": [
+        "Only a green badge",
+        "Only a guessed claim",
+        "Its role, operation and exact source evidence",
+        "A database secret"
+      ],
+      "correct": 2,
+      "explanation": "Its role, operation and exact source evidence."
+    },
+    {
+      "id": "q4",
+      "question": "Can a practice contributor write arbitrary explanation text?",
+      "options": [
+        "Always",
+        "Only with JSON",
+        "Only after retry",
+        "No, the server chooses its fixed operation and field"
+      ],
+      "correct": 3,
+      "explanation": "No, the server chooses its fixed operation and field."
+    },
+    {
+      "id": "q5",
+      "question": "Does a board token authorize another board?",
+      "options": [
+        "Yes",
+        "No, capabilities are board-scoped",
+        "Only for the same browser",
+        "Only at revision zero"
+      ],
+      "correct": 1,
+      "explanation": "No, capabilities are board-scoped."
+    },
+    {
+      "id": "q6",
+      "question": "What is the safe conflict recovery?",
+      "options": [
+        "Silently replay the stale write",
+        "Increment locally",
+        "Reload and explicitly retry at the new revision",
+        "Discard the other contribution"
+      ],
+      "correct": 2,
+      "explanation": "Reload and explicitly retry at the new revision."
+    },
+    {
+      "id": "q7",
+      "question": "Does this board measure real learner mastery?",
+      "options": [
+        "No, it is one retained draft misconception",
+        "Yes",
+        "Only with two contributions",
+        "Only after restart"
+      ],
+      "correct": 0,
+      "explanation": "No, it is one retained draft misconception."
+    }
+  ],
+  "knowledge": {
+    "about": "Chapter 17: Collaborate Without Lost Updates. Build a durable versioned VLAN misconception board with scoped evidence contributions. Original partial v1.1 draft corpus; independent review pending. No real-device writes or production IAM claim.",
+    "concept": "Build a durable versioned VLAN misconception board with scoped evidence contributions. Run the successful case, keep its failure contrast and explain the boundary.",
+    "architecture": "React -> board API -> explanation OR practice specialist -> native MCP -> verified evidence -> PostgreSQL atomic revision update. Board tokens bind reads/writes to one ID.",
+    "patterns": "Blackboard collaboration with role-owned contribution fields, exact source provenance and explicit optimistic concurrency conflicts. No silent overwrite or auto-retry.",
+    "formulas": "UPDATE ... WHERE revision = expected; exactly one affected row; revision' = revision+1. The board retains at most two role contributions and permits at most twenty revisions.",
+    "glossary": "Board: shared durable artifact. CAS: compare-and-swap. Revision: concurrency version. Provenance: exact original source/hash. Board capability: local scope, not identity.",
+    "models": "Deterministic retained task/reference policies, not autonomous reasoning or a learning-outcome model. Azure is opt-in for the shared baseline proposer only.",
+    "code": "chapter_features.py exposes this chapter's contracts. delegation.py and the separate specialist modules enforce roles/resources. team_client.py independently checks supervisor output. board.py implements durable CAS. selection.py retains equal-contract comparison rows and an explicit complexity-order ADR.",
+    "tools": "Python, FastAPI, Pydantic, HTTPX, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. LangGraph and Temporal were introduced in earlier chapters; these bounded labs need neither engine."
+  }
+}
