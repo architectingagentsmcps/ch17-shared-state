@@ -5,6 +5,23 @@ Build a durable versioned VLAN misconception board with scoped evidence contribu
 Standalone local repository `ch17-shared-state`. Earlier chapters and the shared authoring
 folder are not runtime dependencies.
 
+## Evidence Conflict Lab
+
+Before starting services, run:
+
+```bash
+python3 -m pilot.consensus
+python3 -m unittest discover -s tests -p test_consensus.py -v
+```
+
+Two incompatible budget findings remain `disputed` until server-owned source
+precedence resolves them. Both findings survive resolution. Source versions are
+comparable only within the same source; equal-priority contradictions and source
+equivocation remain unresolved. Repeated agent votes cannot establish truth.
+Tenant/resource checks here are teaching inputs, not verified identities. This
+offline lab is separate from board CAS and does not implement Raft/Paxos.
+Source identifiers and policy require verification/configuration upstream.
+
 ## Docker Compose
 
 ```bash
